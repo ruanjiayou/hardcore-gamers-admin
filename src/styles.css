@@ -1,0 +1,153 @@
+* { box-sizing: border-box; }
+
+html, body, #root { height: 100%; margin: 0; }
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  font-size: 14px;
+  color: #22242f;
+  background: #f5f6fa;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* 所有按钮显式声明颜色：Safari 会把未声明的 button 文字渲染成蓝色 */
+button {
+  font: inherit;
+  color: #22242f;
+  -webkit-text-fill-color: currentColor;
+  appearance: none;
+  -webkit-appearance: none;
+  padding: 6px 12px;
+  border: 1px solid #d8dbe8;
+  border-radius: 8px;
+  background: #fff;
+  cursor: pointer;
+}
+button:hover { background: #f0f1f8; }
+button:disabled { opacity: 0.5; cursor: not-allowed; }
+button.primary { background: #4f5bd5; border-color: #4f5bd5; color: #fff; -webkit-text-fill-color: #fff; }
+button.primary:hover { background: #414bbd; }
+button.danger { color: #c0392b; -webkit-text-fill-color: #c0392b; border-color: #f0c8c2; }
+button.danger:hover { background: #fdf1ef; }
+button.link { border: none; background: none; color: #4f5bd5; -webkit-text-fill-color: #4f5bd5; padding: 0 4px; }
+button.tab { border: none; background: none; color: #5a5f73; -webkit-text-fill-color: #5a5f73; padding: 6px 14px; border-radius: 8px; }
+button.tab.active { background: #e8eafd; color: #303a9c; -webkit-text-fill-color: #303a9c; font-weight: 600; }
+
+input, select, textarea {
+  font: inherit;
+  color: #22242f;
+  padding: 6px 10px;
+  border: 1px solid #d8dbe8;
+  border-radius: 8px;
+  background: #fff;
+  width: 100%;
+}
+textarea { resize: vertical; }
+
+h2 { font-size: 17px; margin: 0; }
+h3 { font-size: 14px; margin: 0 0 8px; }
+.muted { color: #8b90a3; }
+.small { font-size: 12px; }
+.mono { font-family: ui-monospace, Menlo, monospace; font-size: 12px; }
+.err { color: #c0392b; }
+
+/* 登录 */
+.login-wrap { height: 100%; display: grid; place-items: center; }
+.login-card {
+  width: 320px; display: flex; flex-direction: column; gap: 12px;
+  padding: 28px; background: #fff; border-radius: 16px; box-shadow: 0 12px 40px rgba(30, 32, 60, 0.12);
+}
+.login-card h1 { font-size: 20px; margin: 0; }
+.login-card p { margin: 0; font-size: 12px; }
+
+/* 骨架 */
+.app { display: flex; flex-direction: column; height: 100%; }
+header {
+  display: flex; align-items: center; gap: 18px;
+  padding: 10px 18px; background: #fff; border-bottom: 1px solid #e6e8f1;
+}
+header nav { display: flex; gap: 4px; flex: 1; }
+main { flex: 1; overflow: auto; padding: 18px; }
+
+.toolbar { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+.toolbar h2 { margin-right: auto; }
+.toolbar select, .toolbar input { width: auto; }
+
+/* 表格 */
+table { width: 100%; border-collapse: collapse; background: #fff; border-radius: 12px; overflow: hidden; }
+th, td { text-align: left; padding: 9px 12px; border-bottom: 1px solid #eef0f6; vertical-align: top; }
+th { background: #fafbfe; color: #6b7085; font-weight: 600; font-size: 12px; }
+tr:last-child td { border-bottom: none; }
+table.inner { border-radius: 8px; background: #fafbfe; }
+table.inner th, table.inner td { padding: 6px 10px; font-size: 13px; }
+.row-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+
+.tag { display: inline-block; padding: 1px 8px; border-radius: 999px; font-size: 12px; background: #eef0f6; color: #5a5f73; }
+.tag.ok { background: #e7f7ec; color: #1e874b; }
+.tag.off { background: #f1f1f5; color: #8b90a3; }
+.tag.warn { background: #fdf1e3; color: #a25b00; }
+
+/* 概览 */
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; margin-bottom: 16px; }
+.card { display: flex; flex-direction: column; gap: 6px; padding: 16px; background: #fff; border-radius: 12px; }
+.card strong { font-size: 24px; }
+.panel { padding: 16px; background: #fff; border-radius: 12px; margin-bottom: 12px; }
+
+/* 弹框 */
+.modal-mask { position: fixed; inset: 0; background: rgba(20, 22, 40, 0.42); display: grid; place-items: center; padding: 20px; }
+.modal {
+  width: min(680px, 100%); max-height: 88vh; overflow: auto; display: flex; flex-direction: column; gap: 10px;
+  padding: 20px; background: #fff; border-radius: 14px;
+}
+.modal label { display: block; font-size: 12px; color: #6b7085; }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.actions { display: flex; justify-content: flex-end; gap: 8px; }
+
+/* 提示 */
+.toasts { position: fixed; right: 18px; bottom: 18px; display: flex; flex-direction: column; gap: 8px; }
+.toast { padding: 10px 14px; border-radius: 10px; background: #22242f; color: #fff; -webkit-text-fill-color: #fff; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2); }
+.toast.err { background: #c0392b; }
+
+/* 资源编辑区：单条资源的表单，独立成块避免和上方列表混在一起 */
+.assets-editor {
+  margin: 16px 0;
+  padding: 12px 14px;
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  border-radius: 10px;
+  background: rgba(0, 0, 0, 0.02);
+}
+.assets-editor h3 {
+  margin: 0 0 10px;
+  font-size: 15px;
+}
+.assets-group {
+  margin-top: 22px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+/* 玩法参数编辑区：按分组分段，数值项一格一个 */
+.params-editor {
+  margin: 16px 0;
+  padding: 12px 14px;
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  border-radius: 10px;
+  background: rgba(0, 0, 0, 0.02);
+}
+.params-editor h3 { margin: 0 0 4px; font-size: 15px; }
+.params-group { margin-top: 14px; }
+.params-group > h4 {
+  margin: 0 0 8px;
+  font-size: 13px;
+  color: #6b7085;
+  font-weight: 600;
+}
+.params-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.param-item { display: flex; flex-direction: column; gap: 4px; }
+.param-item .param-head { display: flex; align-items: baseline; gap: 6px; }
+.param-item .param-head b { font-size: 13px; font-weight: 600; color: #22242f; }
+.param-item .param-head .unit { font-size: 11px; color: #8b90a3; }
+.param-item .param-desc { font-size: 11px; color: #8b90a3; line-height: 1.5; }
+.param-item .param-default { font-size: 11px; color: #8b90a3; }
+.param-item input.out-of-range { border-color: #e0a24a; background: #fffaf2; }
+.params-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 14px; }
