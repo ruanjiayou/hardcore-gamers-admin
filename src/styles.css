@@ -32,6 +32,7 @@ button.danger:hover { background: #fdf1ef; }
 button.link { border: none; background: none; color: #4f5bd5; -webkit-text-fill-color: #4f5bd5; padding: 0 4px; }
 button.tab { border: none; background: none; color: #5a5f73; -webkit-text-fill-color: #5a5f73; padding: 6px 14px; border-radius: 8px; }
 button.tab.active { background: #e8eafd; color: #303a9c; -webkit-text-fill-color: #303a9c; font-weight: 600; }
+.game-tabs { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 10px; border-bottom: 1px solid #e6e8f2; }
 
 input, select, textarea {
   font: inherit;
