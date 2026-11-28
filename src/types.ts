@@ -53,6 +53,28 @@ export const ASSET_GROUPS: Record<string, { label: string; kind: 'audio' | 'imag
   bgm: { label: '背景音乐', kind: 'audio', keys: ['main', 'secondary'], equippable: false },
 };
 
+/**
+ * 皮肤类型（GM-snake-39）：类型决定要传哪几张图，也决定客户端怎么画。
+ *
+ * 后端存 `meta.skin_type`，`meta` 里四个槽是 `head` / `body` / `body_alt` / `tail`；
+ * `body` 就是资源本身的 `url`（不重复存一份，避免两处不一致）。
+ */
+export const SKIN_TYPES: { value: string; label: string; slots: string[]; hint: string }[] = [
+  { value: 'single', label: '单图（整条平铺）', slots: ['body'], hint: '1 张：整条身体用同一张可平铺纹理' },
+  { value: 'head_body', label: '头 + 身', slots: ['head', 'body'], hint: '2 张：头单独一张，身体平铺' },
+  { value: 'head_body_tail', label: '头 + 身 + 尾', slots: ['head', 'body', 'tail'], hint: '3 张：头、身、尾分开' },
+  { value: 'alt_body', label: '两种身体交替', slots: ['body', 'body_alt'], hint: '2 张：沿身体分节轮换（弯道自动重叠，不露缝）' },
+  { value: 'head_alt_body_tail', label: '头 + 交替身 + 尾', slots: ['head', 'body', 'body_alt', 'tail'], hint: '4 张：全功能' },
+];
+
+/** 皮肤槽位的展示名 */
+export const SKIN_SLOTS: Record<string, string> = {
+  head: '蛇头图',
+  body: '身体图（= 资源地址）',
+  body_alt: '身体第二张（交替）',
+  tail: '尾巴图',
+};
+
 /** 一行资源；pack 只由服务端补默认值，后台界面不再暴露主题包 */
 export interface AssetDraft {
   _id?: string;
